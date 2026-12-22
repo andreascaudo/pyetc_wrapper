@@ -196,6 +196,8 @@ def process_row(row: Dict[str, Any]) -> Dict[str, Any]:
     # Lam_Ref2 given: SNR is the median over [Lam_Ref, Lam_Ref2] (the ETC ignores windows for lines)
     if not pd.isna(row.get("Lam_Ref2")) and full_obs["Obj_SED"] != "line":
         full_obs.update(SNR_RANGE=True, LAM_WIN1=row["Lam_Ref"], LAM_WIN2=row["Lam_Ref2"])
+        # set NDIT=1 if not defined for this mode (science WPs see it as case SNR at single wvl)
+        if pd.isna(row.get("NDIT")): row['NDIT']=1
 
     # ------------------------------------------------------------------
     # --- ETC computation ----------------------------------------------
